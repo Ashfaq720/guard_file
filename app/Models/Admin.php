@@ -1,10 +1,20 @@
 <?php
 
-namespace App\Models;
+namespace App\Http\Controllers;
 
-use Illuminate\Database\Eloquent\Model;
+use Illuminate\Http\Request;
 
-class Admin extends Model
+class Admin extends Controller
 {
-    //
+    // Admin dashboard page
+    public function dashboard()
+    {
+        // এখানে আপনি যেকোনো data পাঠাতে পারেন view-এ
+        $data = [
+            'title' => 'Admin Dashboard',
+            'welcome_message' => 'Welcome to Admin Panel'
+        ];
+
+        return view('admin.dashboard', $data);
+    }
 }
